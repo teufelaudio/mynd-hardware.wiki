@@ -1,7 +1,11 @@
 # MYNDberry PCB
 **MYNDberry** is a software and hardware project that makes MYND compatible with a Raspberry Pi Zero 2W running Moode OS. This page is about the MYNDberry PCB which connects the Raspberry Pi and MYND, the software is described #here#.
 
-## How to get the MYNDberry PCB
+## How to install MYNDberry PCB into your MYND
+
+The installation process for the PCB is quite simple and only requires basic tools like a PH1 phillips screwdriver, a 2.5mm (M3) allen key and a small flathead screwdriver. However since it involves a lot of steps, we created a tutorial video you can watch [here](https://youtu.be/ylnddET77GY)
+
+## How to get your MYNDberry PCB
 The PCB was designed for SMD assembly since low cost PCB assembly services like JLCPCB or PCBWay make wit easy to obtain complete boards for everyone without having to solder anything. Here is the process for ordering through JLCPCB:
 
 Download these three files: ###
@@ -9,7 +13,6 @@ Download these three files: ###
 - Visit JLCPCB.com and make an account (this is necessary for the rest of the ordering process)
 - Once logged in, go back to JLCPCB.com click on "Order Now" in the top right corner
   - Drag the "MYNDberry-V1_0_All_Options.zip" file onto the big "Add gerber file" area and wait until upload and calculations are complete
-  - The Dimensions fields should now show ### x ### mm
   - If everything worked, the dimensions fiels should show 83.82 x 45.72 mm
   - Select the number of PCBs you want to order at "PCB Qty", note that the more PCBs you order, the cheaper they get per unit.
   - Select the color you want your PCBs in, we (of course) suggest red but any other color apart from yellow is possible and costs the same, even though delivery time may be slightly longer.
@@ -19,17 +22,17 @@ Download these three files: ###
 - Click "NEXT" in the right sidebar
 
 - You can now inspect the pcb if you want, then click "NEXT" again
-  - Drag the ###bom### file to "Add BOM File" and the ###positions### to "Add CPL File"
+  - Drag the "MYNDberry-V1_0_All_Options_bom" file to "Add BOM File" and "MYNDberry-V1_0_All_Options_positions.csv" to "Add CPL File"
   - Click "Process BOM & CPL"
 
 - You should see a list with all components and no errors anywhere
   - In this configuration, all extras that are not required for just a Raspberry Pi(see ###here###) are populated.
-  - If you don't need them, deselect:
-    - CN1: Stemma Qt port to easily add I2C devices to RasPi
-    - U2 & H3: USB-UART converter for easier debugging of MYND or other devices
-    - U1: Additional low I(q) LDO for always on 3.3V
-    - (some resistors will still be added but are basically free so it's easier to keep them)
-  - Click "Next"
+- If you don't need them, deselect:
+  - CN1: Stemma Qt port to easily add I2C devices to RasPi
+  - U2 & H3: USB-UART converter for easier debugging of MYND or other devices
+  - U1: Additional low I(q) LDO for always on 3.3V
+  - (some resistors will still be added but are basically free so it's easier to keep them)
+- Click "NEXT"
 
 - You can see the now populated PCB, click "NEXT"
 - With all options and 5 boards, the total cost should be ~37€
@@ -44,13 +47,10 @@ Download these three files: ###
   - Select your preferred payment method and check if you can use some coupons that save money.
 - **Pay and then feel giddy with glee since in a while, you will have your own custom made MYNDberry PCB** :)
 
-## How to install MYNDberry PCB into your MYND
 
-The installation process for the PCB is quite simple and only requires basic tools like a PH1 phillips screwdriver, a 2.5mm (M3) allen key and a small flathead screwdriver. However since it involves a lot of steps, we created a tutorial video you can watch here:
+## Additional info about the PCB
 
-### Link ###
-
-# Additional info about the PCB
+You can find the schematic [here](https://github.com/jonamb/mynd-hardware/blob/main/MYNDberry/production/Schematic.pdf), the KiCad files are in the "MYNDberry" folder.
 
 MYND was developed with extensibility in mind so all the necessary power and signal lines are available on the 2.54mm pin header that usually connects it to the Bluetooth PCB. We have desingend an "adapter" PCB that replaces the usualy Bluetooth PCB and instead routes them to a RasPi. Most of the function is in making the physical connections and holding the Raspberry Pi in place, however it also adds a switched 5V line that is used to power the RasPi. This makes it possible for the MCU to fully power down the RasPi even while charging, which would usually keep all internal 3.3V and 5V power lines enabled.
 
