@@ -8,7 +8,7 @@ The installation process for the PCB is quite simple and only requires basic too
 ## How to get your MYNDberry PCB
 The PCB was designed for SMD assembly since low cost PCB assembly services like JLCPCB or PCBWay make wit easy to obtain complete boards for everyone without having to solder anything. Here is the process for ordering through JLCPCB:
 
-Download these three files: ###
+Download these production files: [MYNDberry_PCB_Purchase_Requirements.zip](https://github.com/teufelaudio/mynd-hardware/releases/latest/download/MYNDberry_PCB_Purchase_Requirements.zip)
 
 - Visit JLCPCB.com and make an account (this is necessary for the rest of the ordering process)
 - Once logged in, go back to JLCPCB.com click on "Order Now" in the top right corner
@@ -50,7 +50,7 @@ Download these three files: ###
 
 ## Additional info about the PCB
 
-You can find the schematic [here](https://github.com/jonamb/mynd-hardware/blob/main/MYNDberry/production/Schematic.pdf), the KiCad files are in the "MYNDberry" folder.
+You can find the schematic in the downloaded zip or [here](https://github.com/teufelaudio/mynd-hardware/blob/main/MYNDberry/production/Schematic.pdf), the KiCad files are in the "MYNDberry" folder.
 
 MYND was developed with extensibility in mind so all the necessary power and signal lines are available on the 2.54mm pin header that usually connects it to the Bluetooth PCB. We have desingend an "adapter" PCB that replaces the usualy Bluetooth PCB and instead routes them to a RasPi. Most of the function is in making the physical connections and holding the Raspberry Pi in place, however it also adds a switched 5V line that is used to power the RasPi. This makes it possible for the MCU to fully power down the RasPi even while charging, which would usually keep all internal 3.3V and 5V power lines enabled.
 
